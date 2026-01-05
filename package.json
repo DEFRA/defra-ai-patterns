@@ -1,0 +1,25 @@
+{
+  "name": "defra-ai-patterns",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "lint:js": "eslint . --ext .js",
+    "lint:scss": "stylelint 'src/**/*.scss' --cache --cache-location .cache/stylelint --cache-strategy content --color --ignore-path .gitignore",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "4.3.13",
+    "astro": "5.16.5",
+    "govuk-frontend": "5.13.0"
+  },
+  "devDependencies": {
+    "@fontsource/roboto": "5.2.9",
+    "eslint": "9.39.2",
+    "neostandard": "0.12.2",
+    "npm-run-all2": "8.0.4",
+    "sass": "1.97.1",
+    "stylelint": "16.26.1",
+    "stylelint-config-gds": "2.0.0"
+  }
+}
