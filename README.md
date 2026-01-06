@@ -2,10 +2,6 @@
 
 This repository contains the Defra AI Patterns playbook, which aims to provide patterns for reusable use case, techical components and best practices for building AI solutions within Defra.
 
-## Viewing the Playbook
-
-This playbook is best viewed in GitHub pages at https://defra.github.io/defra-ai-patterns/. To run the site locally, follow the instructions in the [Development Guide](#development-guide) section below.
-
 ## Prerequisites
 
 - Node.js (v24 LTS recommended) - We recommend using [nvm](https://github.com/nvm-sh/nvm) to manage your Node.js versions.

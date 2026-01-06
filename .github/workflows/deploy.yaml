@@ -5,7 +5,6 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
-  workflow_dispatch:
 
 jobs:
   build-pages:
@@ -14,6 +13,21 @@ jobs:
 
     - name: Checkout code
       uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Get package.json version
+      id: get_version
+      if: github.event_name == 'pull_request'
+      run: |
+        echo "VERSION=$(jq -r '.version' package.json)" >> $GITHUB_ENV
+        main_version=$(git describe origin/main --tags)
+        pr_version=$(jq -r '.version' package.json)
+        if [ "$pr_version" \> "$main_version" ]; then
+          exit 0
+        fi
+        echo "Package version ($pr_version) is has not been incremented over main branch ($main_version)"
+        exit 1
 
     - name: Setup Node.js
       uses: actions/setup-node@v6
@@ -27,26 +41,27 @@ jobs:
       run: npm run build
 
     - name: Upload artifacts
-      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
-      uses: actions/upload-pages-artifact@v3
+      uses: actions/upload-pages-artifact@v4
+      if: 
       with:
+        name: defra-ai-patterns-${{ env.VERSION }}
         path: dist
 
-  deploy:
-    needs: build-pages
+  # deploy:
+  #   needs: build-pages
 
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+  #   if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
 
-    permissions:
-      pages: write
-      id-token: write
+  #   permissions:
+  #     pages: write
+  #     id-token: write
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.output.page_url }}
+  #   environment:
+  #     name: github-pages
+  #     url: ${{ steps.deployment.output.page_url }}
 
-    runs-on: ubuntu-latest
-    steps:
+  #   runs-on: ubuntu-latest
+  #   steps:
 
-    - uses: actions/deploy-pages@v4
-      id: deployment
+  #   - uses: actions/deploy-pages@v4
+  #     id: deployment
